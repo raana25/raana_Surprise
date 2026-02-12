@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Sony ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.page{
+  display:none;
+  padding-top:70px;
+  animation:fade 1s ease;
+}
+.active{display:block;}
+
+h1{font-size:40px;}
+p{font-size:20px;margin:12px;}
+
+button{
+  padding:15px 35px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:white;
+  color:#ff4f81;
+  margin:15px;
+  animation:pulse 1.5s infinite;
+}
+
+img{
+  width:180px;
+  border-radius:20px;
+  margin:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall 5s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* Game heart */
+#tapHeart{
+  font-size:70px;
+  cursor:pointer;
+}
+
+/* Typewriter */
+#typeText{
+  width:80%;
+  margin:auto;
+  font-size:22px;
+  min-height:60px;
+}
+
+/* Fireworks */
+.fire{
+  position:fixed;
+  font-size:28px;
+  animation:boom 2s ease-out forwards;
+}
+@keyframes boom{
+  from{transform:scale(0);}
+  to{transform:scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 STORY -->
+<div class="page active" id="p1">
+  <h1>Hi Sony ❤️</h1>
+  <p>This is not just a website…</p>
+  <p>It’s a small journey ✨</p>
+  <button onclick="go(2)">Continue</button>
+</div>
+
+<!-- PAGE 2 GAME -->
+<div class="page" id="p2">
+  <h1>Level 1 🎮</h1>
+  <p>Tap the heart 5 times 💕</p>
+  <div id="tapHeart" onclick="tap()">❤️</div>
+  <p>Score: <span id="score">0</span>/5</p>
+</div>
+
+<!-- PAGE 3 QUIZ -->
+<div class="page" id="p3">
+  <h1>Level 2 ❓</h1>
+  <p>Do you like cute surprises?</p>
+  <button onclick="quizYes()">Yes 😍</button>
+  <button onclick="alert('Wrong answer 😄 try again')">No 🙈</button>
+</div>
+
+<!-- PAGE 4 TYPE MESSAGE -->
+<div class="page" id="p4">
+  <h1>Message 💬</h1>
+  <div id="typeText"></div>
+  <button onclick="go(5)">Next</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page" id="p5">
+  <h1>Final Surprise 🎆</h1>
+  <p>Sony 💖</p>
+  <p>You are truly special ✨</p>
+
+  <img src="sony.jpg">
+  <img src="sony1.jpg">
+
+  <p>Thank you for playing this little game 😊</p>
+</div>
+
+<<audio autoplay loop >
+>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  if(n===4) typeWriter();
+  if(n===5) fireworks();
+}
+
+let score=0;
+function tap(){
+  score++;
+  document.getElementById("score").innerText=score;
+  if(score>=5) go(3);
+}
+
+function quizYes(){
+  go(4);
+}
+
+// Typewriter text
+let text="This message is typed slowly… just like how special moments should be 💕";
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("typeText").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeWriter,70);
+  }
+}
+
+// Hearts rain
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*20+15+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+// Fireworks
+function fireworks(){
+  for(let i=0;i<30;i++){
+    let f=document.createElement("div");
+    f.className="fire";
+    f.innerHTML="✨";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
